@@ -1,6 +1,10 @@
 # 1. name: a label shown in the Actions tab
 name: Github workflow
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - master
+  pull_request:
 
 jobs: 
     test: 
