@@ -1,0 +1,9 @@
+{
+    "data_file": "vs_status.json",
+    "warning": 200,
+    "critical": 500,
+    "url": "http://server:8000",
+    "username": "admin",
+    "max_pages": 10,
+    "output_file": "vs_health.csv"
+}

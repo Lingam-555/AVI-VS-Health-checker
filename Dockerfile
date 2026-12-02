@@ -14,3 +14,9 @@ RUN useradd --system --no-create-home --shell /usr/sbin/nologin appuser
 USER appuser
 HEALTHCHECK --interval=30s --timeout=5s CMD ["python", "healthcheck.py"]
 CMD ["python", "fake_server.py"]
+
+FROM python:3.12.16-slim AS client
+WORKDIR /avi_server
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+COPY classifier.py client.py config.py csv_report.py exceptions.py labels.py loader.py main.py models.py summary.py config_for_docker.json ./

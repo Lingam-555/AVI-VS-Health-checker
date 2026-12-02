@@ -1,0 +1,21 @@
+services:
+  server:
+    init: true
+    build:
+      context: .
+      target: final
+    environment:
+      - FAKE_PASSWORD
+    ports:
+      - 127.0.0.1:8000:8000
+
+  client:
+    build:
+      context: .
+      target: client
+    command: python3 main.py --config /avi_server/config_for_docker.json
+    environment:
+      - AVI_PASSWORD
+    depends_on:
+      server:
+        condition: service_healthy
