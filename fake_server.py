@@ -47,7 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         chunk = items[(page - 1) * size: page * size]
         body = {"count": len(items), "results": chunk}
         if page * size < len(items):
-            body["next"] = f"http://127.0.0.1:8000/vs_pages?page={page + 1}"
+            host = self.headers.get("Host") or ("127.0.0.1:8000")
+            body["next"] = f"http://{host}/vs_pages?page={page + 1}"
         self._send(200, body)
 
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
