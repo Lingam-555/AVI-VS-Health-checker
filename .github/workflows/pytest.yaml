@@ -1,16 +1,13 @@
 # 1. name: a label shown in the Actions tab
 name: Github workflow
-on: push
+on: [push, pull_request]
+
 jobs: 
     test: 
       runs-on: ubuntu-24.04
       steps:
           - name: checkout the repository code
             uses: actions/checkout@v7.0.1
-          - name: set up Python 3.12
-            uses: actions/setup-python@v7.1.0
-            with:
-              python-version: '3.12'
           - name: Build test Image
             run: docker build --target test -t avi_test .
           - name: Run and test in docker
