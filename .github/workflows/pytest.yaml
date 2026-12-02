@@ -14,4 +14,4 @@ jobs:
           - name: Build test Image
             run: docker build --target test -t avi_test .
           - name: Run and test in docker
-            run: docker run --rm avi_server python3 -m pytest -q
+            run: docker run --rm avi_test python3 -m pytest -q
