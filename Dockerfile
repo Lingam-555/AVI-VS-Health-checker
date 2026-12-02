@@ -20,3 +20,6 @@ WORKDIR /avi_server
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 COPY classifier.py client.py config.py csv_report.py exceptions.py labels.py loader.py main.py models.py summary.py config_for_docker.json ./
+
+FROM client AS test
+COPY test_*.py ./
